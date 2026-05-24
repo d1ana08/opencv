@@ -9,9 +9,9 @@ if not cap.isOpened():
     print('Мындай камера жок')
     exit()
 
-path_images = 'images'
+path_images = '../images'
 os.makedirs(path_images, exist_ok=True)
-path_videos = 'videos'
+path_videos = '../videos'
 os.makedirs(path_videos, exist_ok=True)
 
 counter = 0
@@ -24,7 +24,10 @@ video_type = 1
 
 video_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
 video_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
-video_fps = int(cap.get(cv2.CAP_PROP_FPS))
+video_fps = float(cap.get(cv2.CAP_PROP_FPS))
+
+if video_fps == 0:
+    video_fps = 30.0
 
 fourcc = cv2.VideoWriter_fourcc(*'mp4v')
 time_format = datetime.now().strftime('%d_%m_%Y_%H_%M_%S')
